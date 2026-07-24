@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+ <head><script>window["__codeletBootstrap__"]=JSON.parse('{"A":"A","B":"20260723-05-e9a76f4"}');</script><script src="/_sdk/e358eac22bd01364.telemetry_sdk.js" integrity="sha512-KPxp3rw4K8Nu9ceWJc3gyM7srgaZxiFWOVbyu260EYzzAqdz10mfo5xyXrCx+wEKtGo77JbtmwXvFLbwrGzwvw=="></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fudi</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'DM Sans', sans-serif; }
+    .vh-full { min-height: calc(100 * min(var(--vh, 1vh), 1vh)); }
+    select.grade-select { appearance: none; text-align: center; background: #1e293b; color: #f1f5f9; border: 1px solid #334155; }
+    select.grade-select:focus { outline: 2px solid #10b981; }
+    .tab-active { border-bottom: 2px solid #10b981; color: #10b981; }
+    .tab-inactive { color: #94a3b8; }
+  </style>
+  <script src="/_sdk/6030e540d4419216.resizing_sdk.js" type="text/javascript" integrity="sha512-b5KWzyoXsbWP4smq4sftIi6Kts4YVBpBsz0BwCViwbBJkK64a3/Z6ZMdWA+qnplNcXw4mhZeqvQi3mOosiRJdA=="></script>
+ </head>
+ <body data-template-id="__page-root" class="w-full vh-full text-slate-100"><!-- Welcome Screen -->
+  <div id="welcome-screen" class="vh-full flex flex-col items-center justify-center p-6 text-center">
+   <h1 data-template-id="welcome-title" class="canva-text text-4xl font-bold mb-8"></h1><button data-template-id="enter-btn" class="canva-button px-8 py-3 rounded-full font-semibold text-lg transition hover:scale-105" onclick="showMain()"></button>
+  </div><!-- Main App -->
+  <div id="main-app" class="hidden w-full">
+   <header class="p-4 flex items-center justify-between border-b border-slate-700">
+    <h2 data-template-id="boletin-title" class="canva-text text-xl font-bold"></h2><button data-template-id="add-materia-btn" class="canva-button px-3 py-1.5 rounded-lg text-sm font-medium" onclick="showAddModal()"></button>
+   </header>
+   <nav class="flex border-b border-slate-700 px-4 gap-4"><button class="tab-btn tab-active py-3 text-sm font-medium" data-tab="tab-boletin">Boletín</button> <button class="tab-btn tab-inactive py-3 text-sm font-medium" data-tab="tab-notas">Notas x Materia</button> <button class="tab-btn tab-inactive py-3 text-sm font-medium" data-tab="tab-faltas">Faltas / Sanciones</button>
+   </nav><!-- Tab: Boletín -->
+   <div id="tab-boletin" class="tab-content">
+    <div class="overflow-x-auto p-4">
+     <table class="w-full text-sm border-collapse">
+      <thead>
+       <tr>
+        <th data-template-id="col-materia" class="canva-text p-2 font-semibold text-left border-b border-slate-600 min-w-[140px]"></th>
+        <th data-template-id="col-bim1" class="canva-text p-2 font-semibold text-center border-b border-slate-600 w-20"></th>
+        <th data-template-id="col-cuat1" class="canva-text p-2 font-semibold text-center border-b border-slate-600 w-24"></th>
+        <th data-template-id="col-bim3" class="canva-text p-2 font-semibold text-center border-b border-slate-600 w-20"></th>
+        <th data-template-id="col-cuat2" class="canva-text p-2 font-semibold text-center border-b border-slate-600 w-24"></th>
+       </tr>
+      </thead>
+      <tbody id="boletin-body"></tbody>
+     </table>
+    </div>
+   </div><!-- Tab: Notas x Materia -->
+   <div id="tab-notas" class="tab-content hidden p-4">
+    <div id="notas-grouped" class="space-y-4 mb-4"></div>
+    <form id="add-nota-form" class="bg-slate-800 rounded-xl p-4 space-y-3">
+     <h4 data-template-id="add-nota-title" class="canva-text text-sm font-semibold"></h4>
+     <div class="space-y-2"><select id="nota-materia-select" class="grade-select w-full text-left rounded-lg px-3 py-2 text-sm"></select>
+      <div class="flex gap-2"><select id="nota-tipo" class="grade-select rounded-lg px-2 py-1.5 text-sm flex-1"> <option value="TP">TP</option><option value="Evaluación">Evaluación</option><option value="Trabajo">Trabajo</option><option value="Oral">Oral</option><option value="Otro">Otro</option> </select> <input id="nota-nombre" type="text" placeholder="Nombre..." class="flex-[2] bg-slate-700 border border-slate-600 text-slate-100 rounded-lg px-2 py-1.5 text-sm"> <select id="nota-valor" class="grade-select rounded-lg px-2 py-1.5 text-sm w-16"> <option value="A">A</option><option value="S">S</option><option value="EP">EP</option> </select>
+      </div>
+     </div><button data-template-id="add-nota-btn" type="submit" class="canva-button w-full py-2 rounded-lg text-sm font-medium"></button>
+    </form>
+   </div><!-- Tab: Faltas / Sanciones -->
+   <div id="tab-faltas" class="tab-content hidden p-4 space-y-6"><!-- Faltas Section -->
+    <div>
+     <h3 data-template-id="faltas-section-title" class="canva-text text-lg font-bold mb-3"></h3>
+     <div id="faltas-list" class="space-y-2 mb-3"></div>
+     <form id="add-falta-form" data-template-id="faltas-form-card" class="canva-card rounded-xl p-4 space-y-3">
+      <div class="grid grid-cols-2 gap-2">
+       <div><label class="text-xs text-slate-400">Fecha</label> <input id="falta-fecha" type="date" class="w-full bg-slate-700 border border-slate-600 text-slate-100 rounded-lg px-2 py-1.5 text-sm">
+       </div>
+       <div><label class="text-xs text-slate-400">Tipo</label> <select id="falta-tipo-select" class="grade-select w-full text-left rounded-lg px-2 py-1.5 text-sm"> <option value="Falta">Falta</option><option value="Llegada tarde">Llegada tarde</option><option value="Falta a Física">Falta a Física</option> </select>
+       </div>
+       <div><label class="text-xs text-slate-400">Valor</label> <select id="falta-valor-select" class="grade-select w-full text-left rounded-lg px-2 py-1.5 text-sm"> <option value="1">Falta entera (1)</option><option value="0.5">Media falta (0.5)</option> </select>
+       </div>
+       <div><label class="text-xs text-slate-400">Justificada</label> <select id="falta-justificada-select" class="grade-select w-full text-left rounded-lg px-2 py-1.5 text-sm"> <option value="No">No</option><option value="Sí">Sí</option> </select>
+       </div>
+      </div><button data-template-id="add-falta-btn" type="submit" class="canva-button w-full py-2 rounded-lg text-sm font-medium"></button>
+     </form>
+    </div><!-- Sanciones Section -->
+    <div>
+     <h3 data-template-id="sanciones-section-title" class="canva-text text-lg font-bold mb-3"></h3>
+     <div id="sanciones-list" class="space-y-2 mb-3"></div>
+     <form id="add-sancion-form" data-template-id="sanciones-form-card" class="canva-card rounded-xl p-4 space-y-3">
+      <div class="grid grid-cols-2 gap-2">
+       <div><label class="text-xs text-slate-400">Fecha</label> <input id="sancion-fecha" type="date" class="w-full bg-slate-700 border border-slate-600 text-slate-100 rounded-lg px-2 py-1.5 text-sm">
+       </div>
+       <div><label class="text-xs text-slate-400">Profesor</label> <input id="sancion-profesor" type="text" placeholder="Profesor..." class="w-full bg-slate-700 border border-slate-600 text-slate-100 rounded-lg px-2 py-1.5 text-sm">
+       </div>
+      </div>
+      <div><label class="text-xs text-slate-400">Motivo</label> <input id="sancion-motivo" type="text" placeholder="Motivo..." class="w-full bg-slate-700 border border-slate-600 text-slate-100 rounded-lg px-2 py-1.5 text-sm">
+      </div><button data-template-id="add-sancion-btn" type="submit" class="canva-button w-full py-2 rounded-lg text-sm font-medium"></button>
+     </form>
+    </div>
+   </div><button data-template-id="back-btn" class="canva-button m-4 px-4 py-2 rounded-lg text-sm font-medium" onclick="showWelcome()"></button>
+  </div><!-- Add Materia Modal -->
+  <div id="add-modal" class="hidden fixed inset-0 bg-black/60 flex items-center justify-center p-4 z-50">
+   <form onsubmit="addMateria(event)" class="bg-slate-800 rounded-2xl p-6 w-full max-w-xs shadow-xl"><label class="block text-sm font-medium text-slate-200 mb-1" for="new-materia">Nombre de la materia</label> <input id="new-materia" type="text" required class="w-full border border-slate-600 bg-slate-700 text-slate-100 rounded-lg px-3 py-2 mb-4 text-sm">
+    <div class="flex gap-2"><button type="submit" class="flex-1 bg-emerald-600 text-white rounded-lg py-2 font-medium text-sm">Agregar</button> <button type="button" onclick="hideAddModal()" class="flex-1 bg-slate-600 text-slate-200 rounded-lg py-2 font-medium text-sm">Cancelar</button>
+    </div>
+   </form>
+  </div>
+  <script src="/_sdk/c939c145c3c74230.editing_sdk.js" integrity="sha512-jh2pv/gl9Gzzn5dxfzwQO4wkqtnAQIim+LIUDYfVu2cdqPkQV2MqbjsDUW5IYbrSZFjRlOBrIWzlvWDXQYxOjg=="></script>
+  <script src="/_sdk/935a53bc2e11fb8d.data_sdk.js" integrity="sha512-qr2oyPnEys1WebcOABaRh6hG77r5PWpqeWW6JTKbRJqly/INsfBi31CVNlTmHqjgeLpkVmmHZJUdxSx/32tOFQ=="></script>
+  <script>
+    let materias = [], notas = [], faltas = [], sanciones = [];
+
+    function showMain() { document.getElementById('welcome-screen').classList.add('hidden'); document.getElementById('main-app').classList.remove('hidden'); }
+    function showWelcome() { document.getElementById('main-app').classList.add('hidden'); document.getElementById('welcome-screen').classList.remove('hidden'); }
+    function showAddModal() { document.getElementById('add-modal').classList.remove('hidden'); }
+    function hideAddModal() { document.getElementById('add-modal').classList.add('hidden'); }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('tab-active'); b.classList.add('tab-inactive'); });
+        btn.classList.add('tab-active'); btn.classList.remove('tab-inactive');
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.add('hidden'));
+        document.getElementById(btn.dataset.tab).classList.remove('hidden');
+      });
+    });
+
+    async function addMateria(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-materia').value.trim();
+      if (!name) return hideAddModal();
+      await window.dataSdk.create({ type: 'materia', materia: name, bimestre1: '', cuatrimestre1: '', bimestre3: '', cuatrimestre2: '', falta_fecha: '', falta_tipo: '', falta_valor: '', falta_justificada: '', sancion_fecha: '', sancion_profesor: '', sancion_motivo: '', nota_tipo: '', nota_nombre: '', nota_valor: '', nota_materia_id: '' });
+      document.getElementById('new-materia').value = '';
+      hideAddModal();
+    }
+
+    // Boletín - bimestres use A/S/EP, cuatrimestres use 1-10
+    function renderTable() {
+      const tbody = document.getElementById('boletin-body');
+      const existing = new Map([...tbody.children].map(r => [r.dataset.id, r]));
+      const fragment = document.createDocumentFragment();
+      materias.forEach(m => {
+        let row = existing.get(m.__backendId);
+        if (!row) {
+          row = document.createElement('tr');
+          row.dataset.id = m.__backendId;
+          row.className = 'border-b border-slate-700/50';
+          row.innerHTML = `
+            <td class="p-2 font-medium text-slate-100 text-sm"></td>
+            <td class="p-2 text-center"><select class="grade-select rounded px-1 py-0.5 w-14 text-sm" data-field="bimestre1"><option value="">—</option><option value="A">A</option><option value="S">S</option><option value="EP">EP</option></select></td>
+            <td class="p-2 text-center"><select class="grade-select rounded px-1 py-0.5 w-14 text-sm" data-field="cuatrimestre1"><option value="">—</option>${[...Array(10)].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></td>
+            <td class="p-2 text-center"><select class="grade-select rounded px-1 py-0.5 w-14 text-sm" data-field="bimestre3"><option value="">—</option><option value="A">A</option><option value="S">S</option><option value="EP">EP</option></select></td>
+            <td class="p-2 text-center"><select class="grade-select rounded px-1 py-0.5 w-14 text-sm" data-field="cuatrimestre2"><option value="">—</option>${[...Array(10)].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('')}</select></td>
+          `;
+          row.querySelectorAll('select').forEach(sel => {
+            sel.addEventListener('change', () => {
+              const rec = materias.find(x => x.__backendId === row.dataset.id);
+              if (rec) window.dataSdk.update({ ...rec, [sel.dataset.field]: sel.value });
+            });
+          });
+        } else { existing.delete(m.__backendId); }
+        row.querySelector('td').textContent = m.materia;
+        row.querySelectorAll('select').forEach(sel => { sel.value = m[sel.dataset.field] || ''; });
+        fragment.appendChild(row);
+      });
+      existing.forEach(r => r.remove());
+      tbody.appendChild(fragment);
+    }
+
+    // Notas grouped by materia
+    function renderNotas() {
+      const container = document.getElementById('notas-grouped');
+      container.innerHTML = '';
+      const sel = document.getElementById('nota-materia-select');
+      sel.innerHTML = '<option value="">— Elegí una materia —</option>' + materias.map(m => `<option value="${m.__backendId}">${m.materia}</option>`).join('');
+
+      if (!notas.length) { container.innerHTML = '<p class="text-sm text-slate-500">Sin notas cargadas</p>'; return; }
+
+      // Group by materia
+      const grouped = {};
+      notas.forEach(n => {
+        const mat = materias.find(m => m.__backendId === n.nota_materia_id);
+        const name = mat ? mat.materia : 'Sin materia';
+        if (!grouped[name]) grouped[name] = [];
+        grouped[name].push(n);
+      });
+
+      Object.entries(grouped).forEach(([matName, items]) => {
+        const section = document.createElement('div');
+        section.className = 'bg-slate-800 rounded-xl p-3';
+        section.innerHTML = `<h4 class="text-sm font-bold text-emerald-400 mb-2">${matName}</h4>`;
+        const list = document.createElement('div');
+        list.className = 'space-y-1';
+        items.forEach(n => {
+          const item = document.createElement('div');
+          item.className = 'flex items-center justify-between px-2 py-1.5 rounded bg-slate-700/50';
+          item.innerHTML = `<div><span class="text-xs bg-slate-600 text-slate-300 px-1.5 py-0.5 rounded mr-2">${n.nota_tipo}</span><span class="text-sm text-slate-100">${n.nota_nombre || '—'}</span></div><div class="flex items-center gap-2"><span class="text-sm font-bold text-emerald-400">${n.nota_valor}</span><button class="text-red-400 hover:text-red-300 text-xs del-nota" data-id="${n.__backendId}">✕</button></div>`;
+          list.appendChild(item);
+        });
+        section.appendChild(list);
+        container.appendChild(section);
+      });
+
+      container.querySelectorAll('.del-nota').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const rec = notas.find(n => n.__backendId === btn.dataset.id);
+          if (rec) window.dataSdk.delete(rec);
+        });
+      });
+    }
+
+    document.getElementById('add-nota-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const materiaId = document.getElementById('nota-materia-select').value;
+      if (!materiaId) return;
+      const tipo = document.getElementById('nota-tipo').value;
+      const nombre = document.getElementById('nota-nombre').value.trim();
+      const valor = document.getElementById('nota-valor').value;
+      if (!nombre) return;
+      await window.dataSdk.create({ type: 'nota', materia: '', bimestre1: '', cuatrimestre1: '', bimestre3: '', cuatrimestre2: '', falta_fecha: '', falta_tipo: '', falta_valor: '', falta_justificada: '', sancion_fecha: '', sancion_profesor: '', sancion_motivo: '', nota_tipo: tipo, nota_nombre: nombre, nota_valor: valor, nota_materia_id: materiaId });
+      document.getElementById('nota-nombre').value = '';
+    });
+
+    // Faltas
+    function renderFaltas() {
+      const container = document.getElementById('faltas-list');
+      container.innerHTML = '';
+      if (!faltas.length) { container.innerHTML = '<p class="text-sm text-slate-500">Sin faltas registradas</p>'; return; }
+      faltas.forEach(f => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between bg-slate-800 rounded-lg px-3 py-2';
+        const just = f.falta_justificada === 'Sí' ? '<span class="text-xs bg-emerald-900 text-emerald-300 px-1.5 py-0.5 rounded ml-1">Just.</span>' : '';
+        div.innerHTML = `<div class="flex flex-wrap items-center gap-1"><span class="text-xs text-slate-400">${f.falta_fecha || '—'}</span><span class="text-xs bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded">${f.falta_tipo}</span><span class="text-xs font-bold text-slate-100">${f.falta_valor}</span>${just}</div><button class="text-red-400 hover:text-red-300 text-xs del-falta" data-id="${f.__backendId}">✕</button>`;
+        container.appendChild(div);
+      });
+      container.querySelectorAll('.del-falta').forEach(btn => {
+        btn.addEventListener('click', () => { const rec = faltas.find(x => x.__backendId === btn.dataset.id); if (rec) window.dataSdk.delete(rec); });
+      });
+    }
+
+    document.getElementById('add-falta-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fecha = document.getElementById('falta-fecha').value;
+      const tipo = document.getElementById('falta-tipo-select').value;
+      const valor = document.getElementById('falta-valor-select').value;
+      const justificada = document.getElementById('falta-justificada-select').value;
+      if (!fecha) return;
+      await window.dataSdk.create({ type: 'falta', materia: '', bimestre1: '', cuatrimestre1: '', bimestre3: '', cuatrimestre2: '', falta_fecha: fecha, falta_tipo: tipo, falta_valor: valor, falta_justificada: justificada, sancion_fecha: '', sancion_profesor: '', sancion_motivo: '', nota_tipo: '', nota_nombre: '', nota_valor: '', nota_materia_id: '' });
+      document.getElementById('falta-fecha').value = '';
+    });
+
+    // Sanciones
+    function renderSanciones() {
+      const container = document.getElementById('sanciones-list');
+      container.innerHTML = '';
+      if (!sanciones.length) { container.innerHTML = '<p class="text-sm text-slate-500">Sin sanciones registradas</p>'; return; }
+      sanciones.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between bg-slate-800 rounded-lg px-3 py-2';
+        div.innerHTML = `<div class="flex flex-wrap items-center gap-1"><span class="text-xs text-slate-400">${s.sancion_fecha || '—'}</span><span class="text-xs bg-slate-700 text-slate-300 px-1.5 py-0.5 rounded">${s.sancion_profesor}</span><span class="text-sm text-slate-100">${s.sancion_motivo}</span></div><button class="text-red-400 hover:text-red-300 text-xs del-sancion" data-id="${s.__backendId}">✕</button>`;
+        container.appendChild(div);
+      });
+      container.querySelectorAll('.del-sancion').forEach(btn => {
+        btn.addEventListener('click', () => { const rec = sanciones.find(x => x.__backendId === btn.dataset.id); if (rec) window.dataSdk.delete(rec); });
+      });
+    }
+
+    document.getElementById('add-sancion-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fecha = document.getElementById('sancion-fecha').value;
+      const profesor = document.getElementById('sancion-profesor').value.trim();
+      const motivo = document.getElementById('sancion-motivo').value.trim();
+      if (!fecha || !motivo) return;
+      await window.dataSdk.create({ type: 'sancion', materia: '', bimestre1: '', cuatrimestre1: '', bimestre3: '', cuatrimestre2: '', falta_fecha: '', falta_tipo: '', falta_valor: '', falta_justificada: '', sancion_fecha: fecha, sancion_profesor: profesor, sancion_motivo: motivo, nota_tipo: '', nota_nombre: '', nota_valor: '', nota_materia_id: '' });
+      document.getElementById('sancion-profesor').value = '';
+      document.getElementById('sancion-motivo').value = '';
+      document.getElementById('sancion-fecha').value = '';
+    });
+
+    const handler = {
+      onDataChanged(data) {
+        materias = data.filter(d => d.type === 'materia');
+        notas = data.filter(d => d.type === 'nota');
+        faltas = data.filter(d => d.type === 'falta');
+        sanciones = data.filter(d => d.type === 'sancion');
+        renderTable();
+        renderNotas();
+        renderFaltas();
+        renderSanciones();
+      }
+    };
+
+    (async () => {
+      await window.dataSdk.init(handler);
+      lucide.createIcons();
+    })();
+  </script>
+ </body>
+</html>
